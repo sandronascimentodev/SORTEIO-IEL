@@ -1,0 +1,43 @@
+/**
+ * LISTA OFICIAL DE PARTICIPANTES — SORTEIO AO VIVO IEL RONDÔNIA
+ * Total: 37 participantes únicos (duplicata de "Emanuel Victor Nunes de Oliveira" removida)
+ */
+window.IEL_OFFICIAL_PARTICIPANTS = [
+    "Jhon Souza",
+    "Amanda Barbara Alves da Silva",
+    "Elielza Bezerra e Silva Soares",
+    "Luciana da Silva Souza",
+    "Anna Esther Dantas Sousa",
+    "Uilliam Pitágoras",
+    "Karina da Silva Farias",
+    "Julia Thainara Azevedo Balcazar",
+    "Ackiles William",
+    "Joana de Souza Carvalho Rolim",
+    "Roseane Feitosa da Silva",
+    "Marcela Almeida Freire",
+    "Carla Cristina Soares Maia",
+    "Elislane Cavalcante de Almeida",
+    "Uilslei Menezes Pereira",
+    "Samily Kelly dos Santos Silva",
+    "Paulo Henrique Fernandes Viamonte",
+    "Antônio Sérgio Pereira Rodrigues",
+    "Iasmim Rodrigues",
+    "Valter Luis Assunção",
+    "Yasmin Camilly Cavalcante Rivero de Araujo",
+    "Rafhael Sam Félix da Silva Araújo",
+    "Caroline do Nascimento Santos Saraiva",
+    "Darlen dos Santos Pereira Brito",
+    "Guilherme Koslowski Matos",
+    "Emanuel Victor Nunes de Oliveira",
+    "Glaucineide Nascimento da Costa",
+    "Patrícia de Melo Aragão",
+    "Evandro Bitencourt e Silva",
+    "Tamiris Taliane Rocha de Moraes",
+    "Athos Jeiel Bacelar Barbosa",
+    "Gracinete Rodrigues Gomes",
+    "Andressa Lauany",
+    "Leide Dayana da Silva Oliveira",
+    "Paula Santos da Silva",
+    "Jorge Luiz Saraiva Viana",
+    "Emilly Bitencourt Soares"
+];

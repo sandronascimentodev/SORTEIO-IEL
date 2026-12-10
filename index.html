@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteio Ao Vivo | IEL Rondônia — Hora de Resgatar Seus Brindes</title>
+    <meta name="description" content="Sorteio oficial ao vivo do IEL Rondônia — Instituto Euvaldo Lodi. Confira os participantes elegíveis e acompanhe o sorteio do Kit Exclusivo de Brindes IEL.">
+    <link rel="icon" type="image/png" href="./ASSETS/PNG/IEL_sem_assinatura_cor.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet" href="./css/main.css">
+    <!-- Previne flash de tema incorreto no carregamento (mesmo padrão do Mundo SENAI) -->
+    <script>
+        (function () {
+            var t = localStorage.getItem('iel_sorteio_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            if (t === 'light') {
+                document.addEventListener('DOMContentLoaded', function () {
+                    document.body.classList.add('light-theme');
+                    document.querySelectorAll('.brand-logo-img').forEach(function (img) {
+                        img.src = './ASSETS/SVG/IEL_com_assinatura_cor.svg';
+                    });
+                    document.querySelectorAll('.brand-mark-img').forEach(function (img) {
+                        img.src = './ASSETS/SVG/IEL_sem_assinatura_cor.svg';
+                    });
+                });
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Botão flutuante para sair do Modo Apresentação -->
+    <button id="btn-exit-presentation" class="btn btn-secondary btn-sm exit-presentation-btn" title="Sair do Modo Apresentação">
+        <span class="material-symbols-outlined" style="font-size: 18px;">fullscreen_exit</span>
+        <span>Sair da Apresentação</span>
+    </button>
+
+    <!-- 1. NAVBAR FIXA STICKY (PADRÃO MUNDO SENAI + IDENTIDADE IEL) -->
+    <header class="navbar-iel">
+        <div class="navbar-container">
+            <a href="#topo" class="nav-brand" aria-label="IEL Rondônia — Sorteio Ao Vivo">
+                <img src="./ASSETS/SVG/IEL_com_assinatura_negativa.svg" alt="IEL — Instituto Euvaldo Lodi" class="brand-logo-img">
+                <span class="nav-brand-divider" aria-hidden="true"></span>
+                <span class="nav-brand-tag">Sorteio<br>Ao Vivo</span>
+            </a>
+
+            <button class="nav-toggle" aria-label="Abrir Menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#topo" class="nav-link">Sorteio</a></li>
+                <li><a href="#participantes" class="nav-link">Participantes</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre os Brindes</a></li>
+                <li>
+                    <a href="#" class="nav-link" data-modal-target="modal-regras">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">help</span>
+                        <span>Regras</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-link" data-modal-target="modal-manage-list">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">group</span>
+                        <span>Gerenciar Lista</span>
+                    </a>
+                </li>
+                <li class="nav-actions">
+                    <button id="btn-nav-sound" class="icon-circle-btn" title="Silenciar Efeitos Sonoros" aria-label="Alternar Efeitos Sonoros">
+                        <span class="material-symbols-outlined">volume_up</span>
+                    </button>
+                    <button id="btn-presentation-mode" class="icon-circle-btn" title="Modo Apresentação / Tela Cheia" aria-label="Modo Apresentação">
+                        <span class="material-symbols-outlined">fullscreen</span>
+                    </button>
+                    <button class="icon-circle-btn theme-toggle-btn" title="Alternar Modo Claro / Noturno" aria-label="Alternar Tema">
+                        <span class="material-symbols-outlined">light_mode</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div id="topo"></div>
+
+    <main>
+        <!-- 2. HERO & PAINEL DE STATUS DO SORTEIO -->
+        <section class="hero-section">
+            <div class="hero-badges-row">
+                <span class="badge badge-teal">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>Sorteio Ao Vivo • IEL Rondônia</span>
+                </span>
+                <span class="badge badge-blue">
+                    <span class="material-symbols-outlined" style="font-size: 15px;">calendar_month</span>
+                    <span>02/12 • 17h30</span>
+                </span>
+            </div>
+
+            <h1>Hora de Resgatar <span class="text-gradient-iel">Seus Brindes!</span></h1>
+            <p class="hero-lead">
+                Bem-vindo ao painel oficial de sorteio do <strong>Instituto Euvaldo Lodi (IEL Rondônia)</strong>.
+                Clique no botão abaixo para realizar o sorteio auditável e revelar quem leva o <strong>Kit Exclusivo IEL</strong>.
+            </p>
+
+            <!-- Card de Status & Progresso (padrão progress-dashboard-card do Mundo SENAI) -->
+            <div class="progress-dashboard-card">
+                <div class="kpi-strip">
+                    <div class="kpi-item">
+                        <div id="kpi-total" class="kpi-value sky">37</div>
+                        <div class="kpi-label">Participantes</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div id="kpi-drawn" class="kpi-value gold">00</div>
+                        <div class="kpi-label">Sorteados</div>
+                    </div>
+                    <div class="kpi-item">
+                        <div id="kpi-remaining" class="kpi-value teal">37</div>
+                        <div class="kpi-label">Elegíveis</div>
+                    </div>
+                </div>
+
+                <div class="progress-meta">
+                    <span style="color: var(--iel-teal-bright);">Andamento do Sorteio</span>
+                    <span id="progress-label-right" style="color: var(--text-muted);">0 sorteados • 37 elegíveis</span>
+                </div>
+                <div class="progress-bar-large">
+                    <div id="progress-fill-bar" class="progress-fill-large"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PALCO PRINCIPAL DO SORTEIO -->
+        <section class="stage-section" aria-label="Palco Principal do Sorteio">
+            <div class="raffle-stage-card">
+                <!-- Barra Superior do Palco -->
+                <div class="stage-toolbar">
+                    <div class="mode-switcher" role="tablist" aria-label="Modo de exibição do sorteio">
+                        <button type="button" class="mode-tab-btn active" data-mode="slot" role="tab">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">view_day</span>
+                            <span>Roleta Digital</span>
+                        </button>
+                        <button type="button" class="mode-tab-btn" data-mode="wheel" role="tab">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">donut_large</span>
+                            <span>Roda da Fortuna</span>
+                        </button>
+                    </div>
+
+                    <div class="stage-security-pill" title="Aleatoriedade criptográfica gerada via Web Crypto API (CSPRNG)">
+                        <span class="material-symbols-outlined" style="font-size: 15px;">verified_user</span>
+                        <span>SORTEIO AUDITÁVEL • CSPRNG</span>
+                    </div>
+                </div>
+
+                <!-- MODO A: ROLETA / SLOT DIGITAL CINEMÁTICO -->
+                <div id="slot-stage-wrapper" class="slot-machine-wrapper">
+                    <div id="slot-viewport" class="slot-viewport">
+                        <div class="slot-center-band" aria-hidden="true"></div>
+                        <div class="slot-arrow-left" aria-hidden="true"></div>
+                        <div class="slot-arrow-right" aria-hidden="true"></div>
+
+                        <div class="slot-drum">
+                            <div id="slot-line-prev" class="slot-line-prev">Emilly Bitencourt Soares</div>
+                            <div id="slot-line-current" class="slot-line-current">Pronto para o Sorteio Ao Vivo!</div>
+                            <div id="slot-line-next" class="slot-line-next">Jhon Souza • Amanda Barbara Alves da Silva</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODO B: RODA DA FORTUNA (CANVAS HD INTERATIVO) -->
+                <div id="wheel-stage-wrapper" class="wheel-stage-wrapper">
+                    <div class="wheel-canvas-frame">
+                        <div class="wheel-pointer" aria-hidden="true"></div>
+                        <canvas id="raffle-wheel-canvas" aria-label="Roda do Sorteio IEL"></canvas>
+                        <div class="wheel-center-hub" aria-hidden="true">
+                            <img src="./ASSETS/SVG/IEL_sem_assinatura_negativa.svg" alt="IEL" class="brand-mark-img">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overlay da Contagem Regressiva (3... 2... 1...) — funciona em ambos os modos -->
+                <div id="countdown-overlay" class="countdown-overlay" aria-live="assertive">
+                    <div id="countdown-number" class="countdown-number">3</div>
+                    <div class="countdown-caption">Preparando Sorteio IEL...</div>
+                </div>
+
+                <!-- BOTÃO PRINCIPAL & CONTROLES -->
+                <div class="stage-cta-row">
+                    <button id="btn-sortear" type="button" class="btn btn-draw-xl">
+                        <span class="material-symbols-outlined" style="font-size: 24px;">casino</span>
+                        <span class="btn-draw-label">REALIZAR SORTEIO</span>
+                    </button>
+
+                    <div class="shortcut-hint">
+                        <span>Dica para apresentação ao vivo: pressione</span>
+                        <kbd class="kbd-key">ESPAÇO</kbd>
+                        <span>para sortear rapidamente</span>
+                    </div>
+
+                    <div class="stage-controls-grid">
+                        <label class="control-chip" title="Quantidade de nomes revelados por rodada">
+                            <span class="material-symbols-outlined" style="font-size: 17px; color: var(--iel-teal-bright);">filter_1</span>
+                            <span>Sortear:</span>
+                            <select id="opt-draw-count" aria-label="Quantidade de sorteados por rodada">
+                                <option value="1">1 nome</option>
+                                <option value="2">2 nomes</option>
+                                <option value="3">3 nomes</option>
+                                <option value="5">5 nomes</option>
+                            </select>
+                        </label>
+
+                        <label class="control-chip">
+                            <input id="opt-no-repeat" type="checkbox" checked>
+                            <span>Não repetir ganhadores</span>
+                        </label>
+
+                        <label class="control-chip">
+                            <input id="opt-countdown" type="checkbox" checked>
+                            <span>Contagem 3-2-1</span>
+                        </label>
+
+                        <label class="control-chip">
+                            <input id="opt-sound" type="checkbox" checked>
+                            <span>Efeitos sonoros</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Banner de Destaque do Último Ganhador -->
+                <div id="last-winner-banner" class="last-winner-banner" aria-live="polite">
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <span class="material-symbols-outlined" style="font-size: 36px; color: var(--accent-gold);">emoji_events</span>
+                        <div>
+                            <span class="badge badge-gold" style="margin-bottom: 4px;">Último Ganhador Revelado</span>
+                            <div id="last-winner-name" style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: var(--text-pure);"></div>
+                            <div id="last-winner-meta" class="mono" style="font-size: 0.78rem; color: var(--text-muted);"></div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" data-action="export-winners">
+                            <span class="material-symbols-outlined" style="font-size: 17px;">download</span>
+                            <span>Exportar CSV</span>
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" data-action="confirm-reset">
+                            <span class="material-symbols-outlined" style="font-size: 17px;">restart_alt</span>
+                            <span>Reiniciar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LISTA OFICIAL DE PARTICIPANTES ELEGÍVEIS -->
+        <section id="participantes" class="content-section">
+            <div class="glass-card">
+                <div class="section-header-row">
+                    <div>
+                        <span class="badge badge-teal" style="margin-bottom: 8px;">Base Oficial Confirmada</span>
+                        <h2>Participantes do Sorteio</h2>
+                        <p style="margin-top: 4px;">Lista completa carregada diretamente da planilha oficial do IEL Rondônia.</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" data-modal-target="modal-manage-list">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">edit_note</span>
+                            <span>Editar / Importar Lista</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-action="export-winners">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                            <span>Baixar Resultado</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Busca e Filtros -->
+                <div class="participants-toolbar">
+                    <div class="search-box">
+                        <span class="material-symbols-outlined">search</span>
+                        <input id="participants-search" type="search" class="form-control" placeholder="Buscar participante pelo nome...">
+                    </div>
+
+                    <div class="filter-pills">
+                        <button type="button" class="pill-btn filter-pill-btn active" data-filter="all">
+                            Todos (<span id="count-filter-all">37</span>)
+                        </button>
+                        <button type="button" class="pill-btn filter-pill-btn" data-filter="eligible">
+                            Elegíveis (<span id="count-filter-eligible">37</span>)
+                        </button>
+                        <button type="button" class="pill-btn filter-pill-btn" data-filter="drawn">
+                            Sorteados (<span id="count-filter-drawn">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid dinâmico dos 37 participantes -->
+                <div id="participants-grid" class="participants-grid"></div>
+            </div>
+        </section>
+
+        <!-- 5. SEÇÃO SOBRE OS BRINDES & O IEL RONDÔNIA (PADRÃO MUNDO SENAI) -->
+        <section id="sobre" class="content-section">
+            <div class="glass-card about-grid">
+                <div>
+                    <span class="badge badge-blue" style="margin-bottom: 10px;">Kit Exclusivo de Brindes</span>
+                    <h2 style="margin-bottom: 12px;">O que você pode ganhar neste sorteio?</h2>
+                    <p style="margin-bottom: 12px;">
+                        O <strong>Instituto Euvaldo Lodi (IEL Rondônia)</strong> preparou um kit especial para celebrar quem acompanha e participa das nossas ações de capacitação, inovação e desenvolvimento de carreiras.
+                    </p>
+
+                    <div class="kit-features-list">
+                        <div class="kit-feature-item">
+                            <span class="material-symbols-outlined">shopping_bag</span>
+                            <span>Sacochila Exclusiva IEL</span>
+                        </div>
+                        <div class="kit-feature-item">
+                            <span class="material-symbols-outlined">local_cafe</span>
+                            <span>Copo com Canudo IEL</span>
+                        </div>
+                        <div class="kit-feature-item">
+                            <span class="material-symbols-outlined">menu_book</span>
+                            <span>Caderneta Sistema FIERO</span>
+                        </div>
+                        <div class="kit-feature-item">
+                            <span class="material-symbols-outlined">vpn_key</span>
+                            <span>Chaveiro &amp; Botton IEL</span>
+                        </div>
+                    </div>
+
+                    <a href="https://cursos.fiero.org.br/eventos" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                        <span>Conheça os Eventos e Cursos do IEL</span>
+                        <span class="material-symbols-outlined" style="font-size: 18px;">open_in_new</span>
+                    </a>
+                </div>
+
+                <div class="iel-identity-panel">
+                    <img src="./ASSETS/SVG/IEL_com_assinatura_negativa.svg" alt="IEL — Instituto Euvaldo Lodi" class="brand-logo-img">
+                    <h3 class="iel-identity-title">Conectando Talentos &amp; Inovação</h3>
+                    <p class="iel-identity-desc">
+                        Parte do Sistema FIERO, o IEL impulsiona a competitividade da indústria rondoniense com estágios, educação executiva, consultorias e eventos estratégicos.
+                    </p>
+                    <div class="iel-event-datetime">
+                        <span style="display: inline-flex; align-items: center; gap: 6px;">
+                            <span class="material-symbols-outlined">event</span>
+                            11/12
+                        </span>
+                        <span style="opacity: 0.35;">|</span>
+                        <span style="display: inline-flex; align-items: center; gap: 6px;">
+                            <span class="material-symbols-outlined">schedule</span>
+                            17H30
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. RODAPÉ INSTITUCIONAL IEL RONDÔNIA (PADRÃO MUNDO SENAI) -->
+    <footer id="contato" class="footer-iel">
+        <div class="footer-container">
+            <div>
+               <!-- <img src="./ASSETS/SVG/IEL_com_assinatura_negativa.svg" alt="IEL — Instituto Euvaldo Lodi" class="brand-logo-img" style="height: 36px; margin-bottom: 14px;">-->
+                <h3 style="font-size: 1.2rem; margin-bottom: 6px;">Quer conhecer nossos próximos eventos?</h3>
+                <p style="margin-bottom: 16px;">Acompanhe workshops, palestras, vagas de estágio e cursos executivos do IEL Rondônia:</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+                    <a href="https://cursos.fiero.org.br/eventos" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                        <span class="material-symbols-outlined" style="font-size: 18px; color: var(--iel-teal-bright);">language</span>
+                        <span>cursos.fiero.org.br/eventos</span>
+                    </a>
+                    <a href="https://www.instagram.com/ielrondonia/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                        <span class="material-symbols-outlined" style="font-size: 18px; color: #F43F5E;">photo_camera</span>
+                        <span>@ielrondonia</span>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="font-size: 1.08rem; margin-bottom: 10px;">Transparência &amp; Auditoria do Sorteio</h4>
+                <p style="margin-bottom: 16px;">
+                    O sorteio é executado integralmente no navegador com gerador criptográfico seguro (<code class="mono">crypto.getRandomValues</code>), garantindo igualdade matemática de chances para todos os participantes.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" data-modal-target="modal-regras">
+                        Regras do Sorteio
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-modal-target="modal-privacidade">
+                        Privacidade (LGPD)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            Instituto Euvaldo Lodi — Núcleo Regional de Rondônia (Sistema FIERO)<br>
+            Rua Rui Barbosa, 1112 - Arigolândia, 76801-186 - Porto Velho - Rondônia - Brasil<br>
+            © 2026 IEL Rondônia — Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- 7. PAINEL FLUTUANTE "HALL DOS SORTEADOS" (PADRÃO RANKING MUNDO SENAI) -->
+    <aside id="winners-panel-widget" class="winners-panel-floating" aria-label="Histórico de Ganhadores do Sorteio">
+        <div class="winners-header">
+            <div>
+                <span class="winners-header-badge">
+                    <span class="material-symbols-outlined" style="font-size: 14px;">emoji_events</span>
+                    <span>RESULTADO AO VIVO</span>
+                </span>
+                <h3 class="winners-title">Hall dos Sorteados</h3>
+                <span class="winners-subtitle">Ordem oficial de revelação</span>
+            </div>
+            <div class="winners-header-actions">
+                <button id="btn-minimize-winners" class="btn-panel-icon" title="Minimizar Painel" aria-label="Minimizar Painel">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="winners-stats-bar">
+            <span id="winners-total-badge" class="badge badge-gold">0 Sorteados</span>
+            <span style="color: var(--text-muted); font-weight: 600;">Salvo automaticamente</span>
+        </div>
+
+        <div id="winners-list-content" class="winners-list-container"></div>
+
+        <div class="winners-footer-actions">
+            <button type="button" class="btn btn-secondary btn-xs" style="flex: 1;" data-action="export-winners">
+                <span class="material-symbols-outlined" style="font-size: 15px;">download</span>
+                <span>CSV</span>
+            </button>
+            <button type="button" class="btn btn-danger btn-xs" style="flex: 1;" data-action="confirm-reset">
+                <span class="material-symbols-outlined" style="font-size: 15px;">restart_alt</span>
+                <span>Zerar</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Botão Flutuante Gatilho do Painel de Ganhadores -->
+    <button id="winners-toggle-btn" class="winners-floating-launcher" aria-label="Abrir Hall dos Sorteados">
+        <span class="material-symbols-outlined" style="font-size: 20px; color: var(--accent-gold);">emoji_events</span>
+        <span>Sorteados</span>
+        <span id="winners-launcher-counter" class="winners-launcher-badge">0</span>
+    </button>
+
+    <!-- ==========================================================================
+         MODAIS
+         ========================================================================== -->
+
+    <!-- MODAL 1: REVELAÇÃO DO GANHADOR -->
+    <div id="modal-winner-reveal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-winner-title">
+        <div class="modal-content modal-winner">
+            <button type="button" class="modal-close" data-modal-close aria-label="Fechar">&times;</button>
+
+            <div class="winner-trophy-ring">
+                <span class="material-symbols-outlined">emoji_events</span>
+            </div>
+
+            <span class="badge badge-gold" style="margin-bottom: 10px;">Sorteio Oficial IEL Rondônia</span>
+            <h2 id="modal-winner-title" style="margin-bottom: 4px;">Temos um(a) Ganhador(a)!</h2>
+            <p style="font-size: 0.92rem;">Hora de resgatar o Kit Exclusivo de Brindes do IEL!</p>
+
+            <div id="modal-winner-names" class="winner-names-showcase"></div>
+            <div id="modal-winner-audit" class="winner-audit-strip"></div>
+
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary" data-modal-close>Fechar</button>
+                <button id="btn-modal-draw-again" type="button" class="btn btn-gold">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">casino</span>
+                    <span>Sortear Novamente</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: REGRAS DO SORTEIO (PADRÃO "COMO JOGAR" MUNDO SENAI) -->
+    <div id="modal-regras" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-regras-title">
+        <div class="modal-content">
+            <button type="button" class="modal-close" data-modal-close aria-label="Fechar">&times;</button>
+            <span class="badge badge-teal" style="margin-bottom: 8px;">Transparência IEL</span>
+            <h2 id="modal-regras-title" style="margin-bottom: 6px;">COMO FUNCIONA O SORTEIO</h2>
+            <p style="margin-bottom: 22px;">Confira os critérios adotados para garantir um sorteio justo, rápido e auditável ao vivo:</p>
+
+            <div class="modal-steps-container">
+                <div class="modal-step-row">
+                    <div class="modal-step-badge teal">1</div>
+                    <div class="modal-step-text"><strong>Base Oficial Carregada:</strong> Todos os 37 participantes confirmados na planilha oficial do IEL já estão numerados e elegíveis na plataforma.</div>
+                </div>
+                <div class="modal-step-row">
+                    <div class="modal-step-badge blue">2</div>
+                    <div class="modal-step-text"><strong>Aleatoriedade Criptográfica:</strong> Cada rodada utiliza <code class="mono">window.crypto.getRandomValues()</code>, garantindo distribuição uniforme sem viés.</div>
+                </div>
+                <div class="modal-step-row">
+                    <div class="modal-step-badge teal">3</div>
+                    <div class="modal-step-text"><strong>Sem Repetição Automática:</strong> Com a opção <em>Não repetir ganhadores</em> ativa, cada pessoa sorteada é registrada no Hall dos Sorteados e removida das próximas rodadas.</div>
+                </div>
+                <div class="modal-step-row">
+                    <div class="modal-step-badge gold">4</div>
+                    <div class="modal-step-text"><strong>Registro &amp; Comprovante:</strong> Cada sorteio recebe horário exato e código de auditoria (<code class="mono">IEL-XXXXXX</code>), podendo ser exportado em planilha CSV ao final da transmissão.</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 26px;">
+                <button type="button" class="btn btn-primary btn-block" data-modal-close>Entendi, vamos ao sorteio!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: GERENCIAR / EDITAR LISTA DE PARTICIPANTES -->
+    <div id="modal-manage-list" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-manage-title">
+        <div class="modal-content">
+            <button type="button" class="modal-close" data-modal-close aria-label="Fechar">&times;</button>
+            <span class="badge badge-blue" style="margin-bottom: 8px;">Gestão da Lista</span>
+            <h2 id="modal-manage-title" style="margin-bottom: 6px;">Gerenciar Participantes</h2>
+            <p style="font-size: 0.88rem; margin-bottom: 16px;">
+                Edite os nomes (um por linha), importe um arquivo <code class="mono">.csv</code> / <code class="mono">.txt</code> ou restaure a lista oficial de 37 nomes do Excel.
+            </p>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                <span id="editor-names-count" class="badge badge-teal">37 participantes</span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <label class="btn btn-secondary btn-xs" style="cursor: pointer;">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">upload_file</span>
+                        <span>Importar CSV/TXT</span>
+                        <input id="file-import-list" type="file" accept=".csv,.txt" style="display: none;">
+                    </label>
+                    <button id="btn-restore-official" type="button" class="btn btn-secondary btn-xs">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">restore</span>
+                        <span>Restaurar Oficial (37)</span>
+                    </button>
+                </div>
+            </div>
+
+            <label for="participants-textarea" class="form-label">Lista de nomes (1 por linha):</label>
+            <textarea id="participants-textarea" class="form-control" spellcheck="false"></textarea>
+
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" data-modal-close>Cancelar</button>
+                <button id="btn-save-participants" type="button" class="btn btn-primary btn-sm">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">save</span>
+                    <span>Salvar Lista</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: CONFIRMAR RESET DO HISTÓRICO -->
+    <div id="modal-confirm-reset" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
+        <div class="modal-content" style="max-width: 460px; text-align: center;">
+            <button type="button" class="modal-close" data-modal-close aria-label="Fechar">&times;</button>
+            <span class="material-symbols-outlined" style="font-size: 46px; color: var(--accent-gold); margin-bottom: 10px;">restart_alt</span>
+            <h3 id="modal-reset-title" style="margin-bottom: 8px;">Reiniciar Sorteio?</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 24px;">
+                Isso limpará o histórico atual de ganhadores e tornará todos os participantes elegíveis novamente. Ideal após testes antes da live!
+            </p>
+            <div style="display: flex; gap: 12px; justify-content: center;">
+                <button type="button" class="btn btn-secondary btn-sm" data-modal-close>Cancelar</button>
+                <button id="btn-execute-reset" type="button" class="btn btn-danger btn-sm">Sim, Reiniciar Tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: PRIVACIDADE (LGPD) -->
+    <div id="modal-privacidade" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-lgpd-title">
+        <div class="modal-content">
+            <button type="button" class="modal-close" data-modal-close aria-label="Fechar">&times;</button>
+            <span class="badge badge-teal" style="margin-bottom: 8px;">LGPD</span>
+            <h3 id="modal-lgpd-title" style="margin-bottom: 14px;">Política de Privacidade e Proteção de Dados</h3>
+            <div style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.65;">
+                <p><strong style="color: var(--text-pure);">TRATAMENTO LOCAL:</strong> Esta página de sorteio funciona integralmente no navegador do apresentador, sem envio ou armazenamento de dados pessoais em servidores externos.</p><br>
+                <p><strong style="color: var(--text-pure);">FINALIDADE:</strong> Os nomes exibidos correspondem exclusivamente aos participantes inscritos na ação promocional do IEL Rondônia, utilizados para a realização transparente do sorteio ao vivo e entrega dos brindes.</p><br>
+                <p><strong style="color: var(--text-pure);">CONFORMIDADE:</strong> O IEL Rondônia (Sistema FIERO) atua em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+            </div>
+            <div style="margin-top: 22px; text-align: right;">
+                <button type="button" class="btn btn-secondary btn-sm" data-modal-close>Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/participants.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>
